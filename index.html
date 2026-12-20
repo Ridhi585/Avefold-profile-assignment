@@ -1,0 +1,191 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Ridhi Trehan — Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f3fb;
+      --card: rgba(255,255,255,.84);
+      --ink: #202633;
+      --muted: #727b8b;
+      --line: #e8eaf0;
+      --accent: #6658d9;
+      --accent-soft: #f0edff;
+      --shadow: 0 30px 90px rgba(42, 39, 83, .15), 0 5px 18px rgba(33,39,57,.05);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111320;
+      --card: rgba(26,28,43,.9);
+      --ink: #f1f3f8;
+      --muted: #a1a9b8;
+      --line: rgba(190,188,225,.14);
+      --accent: #a99cff;
+      --accent-soft: #302b4d;
+      --shadow: 0 28px 80px rgba(0,0,0,.38), 0 3px 12px rgba(0,0,0,.2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 44px 20px; display: grid; place-items: center; position: relative; isolation: isolate;
+      color: var(--ink); background: radial-gradient(ellipse at 14% 8%, rgba(158,144,255,.24), transparent 34%), radial-gradient(ellipse at 88% 90%, rgba(111,187,226,.2), transparent 32%), linear-gradient(135deg, var(--page), #e9ebf6); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    [data-theme="dark"] body { background: radial-gradient(ellipse at 12% 8%, rgba(111,91,213,.2), transparent 35%), radial-gradient(ellipse at 88% 90%, rgba(48,125,161,.13), transparent 32%), linear-gradient(135deg, #111320, #171929); }
+    body::before, body::after { content: ""; position: fixed; z-index: -1; width: 280px; height: 280px; border-radius: 50%; filter: blur(75px); opacity: .25; pointer-events: none; }
+    body::before { background: #8c7cf5; top: -140px; left: -100px; }
+    body::after { background: #83b9e9; right: -120px; bottom: -150px; }
+    .profile-card {
+      width: min(100%, 680px); overflow: hidden; border: 1px solid var(--line); border-radius: 30px;
+      background: var(--card); box-shadow: var(--shadow); backdrop-filter: blur(16px);
+      transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .card-top { display: flex; justify-content: flex-end; padding: 25px 28px 0; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--muted); background: transparent; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer;
+      transition: color .2s, background .2s, border-color .2s, transform .2s;
+    }
+    .theme-toggle:hover { color: var(--ink); background: var(--accent-soft); border-color: transparent; }
+    button:active { transform: scale(.97); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .toggle-icon { font-size: 15px; line-height: 1; }
+    .identity { padding: 24px 52px 34px; text-align: center; }
+    .avatar {
+      width: 108px; height: 108px; margin: 0 auto 24px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.7); border-radius: 34px;
+      color: #fff; background: linear-gradient(145deg, #9b8cfb, #6658d9 62%, #4a52ad); box-shadow: 0 14px 34px rgba(102,88,217,.32);
+      font-size: 36px; font-weight: 760; letter-spacing: -2px; transform: rotate(-3deg); transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .profile-card:hover .avatar { transform: rotate(0) translateY(-2px); box-shadow: 0 18px 38px rgba(102,88,217,.36); }
+    h1 { margin: 0; font-size: clamp(31px, 5vw, 40px); line-height: 1.12; letter-spacing: -1.7px; }
+    .role { margin: 10px 0 0; color: var(--muted); font-size: 15px; font-weight: 550; }
+    .status { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; padding: 8px 12px; border: 1px solid rgba(70,187,131,.18); border-radius: 999px; color: var(--muted); background: rgba(70,187,131,.07); font-size: 11px; font-weight: 600; }
+    .status-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #40b982; box-shadow: 0 0 0 4px rgba(70,187,131,.13); animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(70,187,131,.04); } }
+    .divider { height: 1px; margin: 0 34px; background: var(--line); }
+    .content { padding: 31px 46px 39px; }
+    .section-label { margin: 0 0 11px; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: 1.35px; text-transform: uppercase; }
+    .intro { max-width: 530px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .skills-section { margin-top: 30px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    .skill { padding: 10px 15px; border: 1px solid rgba(102,88,217,.15); border-radius: 999px; color: var(--ink); background: linear-gradient(135deg, var(--accent-soft), var(--card)); font-size: 12px; font-weight: 680; box-shadow: 0 3px 8px rgba(58,52,104,.04); transition: transform .22s, border-color .22s, box-shadow .22s; }
+    .skill:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 17px rgba(102,88,217,.13); }
+    .skill::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 8px 1px 0; border-radius: 50%; background: var(--accent); }
+    .actions { display: flex; align-items: center; gap: 16px; margin-top: 31px; }
+    .copy-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 45px; padding: 0 18px; border: 0; border-radius: 12px; color: #fff; background: #6658d9; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 7px 17px rgba(102,88,217,.22); transition: transform .2s, background .2s, box-shadow .2s; }
+    .copy-button:hover { background: #5749c5; box-shadow: 0 11px 25px rgba(102,88,217,.32); transform: translateY(-2px); }
+    [data-theme="dark"] .copy-button { color: #191529; background: #b6aaff; }
+    [data-theme="dark"] .copy-button:hover { background: #c5bcff; }
+    .email-hint { color: var(--muted); font-size: 11px; }
+    .footer { padding: 15px 24px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 11px; }
+    @media (max-width: 600px) {
+      body { min-height: 100svh; padding: 18px 13px; }
+      .profile-card { border-radius: 24px; }
+      .card-top { padding: 17px 17px 0; }
+      .identity { padding: 19px 20px 27px; }
+      .avatar { width: 92px; height: 92px; margin-bottom: 21px; border-radius: 29px; font-size: 31px; }
+      h1 { font-size: clamp(29px, 8vw, 35px); }
+      .role { max-width: 300px; margin-inline: auto; font-size: 13px; line-height: 1.55; }
+      .status { margin-top: 17px; }
+      .divider { margin: 0 20px; }
+      .content { padding: 25px 23px 29px; }
+      .actions { align-items: stretch; flex-direction: column; gap: 11px; }
+      .copy-button { width: 100%; }
+      .email-hint { text-align: center; overflow-wrap: anywhere; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-label="Ridhi Trehan's profile">
+    <div class="card-top">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="toggle-icon" id="themeIcon" aria-hidden="true">☾</span><span id="themeText">Dark mode</span>
+      </button>
+    </div>
+    <header class="identity">
+      <div class="avatar" aria-label="Ridhi Trehan initials">RT</div>
+      <h1>Ridhi Trehan</h1>
+      <p class="role">Software Engineer <span aria-hidden="true">·</span> MERN Stack Developer</p>
+      <div class="status"><span class="status-dot" aria-hidden="true"></span>Building thoughtful web experiences</div>
+    </header>
+    <div class="divider"></div>
+    <div class="content">
+      <section aria-labelledby="about-heading">
+        <h2 class="section-label" id="about-heading">A little about me</h2>
+        <p class="intro">Hi, I’m Ridhi. I’m a software engineer focused on building responsive, user-friendly web experiences with the MERN stack. I enjoy turning ideas into polished products and creating reliable applications from front to back.</p>
+      </section>
+      <section class="skills-section" aria-labelledby="skills-heading">
+        <h2 class="section-label" id="skills-heading">Technical skills</h2>
+        <div class="skills" aria-label="Technical skills">
+          <span class="skill">React.js</span><span class="skill">Node.js</span><span class="skill">MongoDB</span>
+        </div>
+      </section>
+      <div class="actions">
+        <button class="copy-button" id="copyEmail" type="button"><span aria-hidden="true">✉</span><span id="copyLabel">Copy email address</span></button>
+        <span class="email-hint">Email: ridhi.trehan@example.com</span>
+      </div>
+    </div>
+    <footer class="footer">Thanks for stopping by.</footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeText = document.getElementById('themeText');
+      const themeIcon = document.getElementById('themeIcon');
+      // Storage can be unavailable in private or restricted browser contexts.
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('ridhi-profile-theme'); } catch { /* Use the system preference. */ }
+      const initialTheme = savedTheme === 'dark' || (!savedTheme && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+
+      function setTheme(theme) {
+        const dark = theme === 'dark';
+        root.dataset.theme = theme;
+        themeText.textContent = dark ? 'Light mode' : 'Dark mode';
+        themeIcon.textContent = dark ? '☀' : '☾';
+        themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#11141b' : '#f5f6f8';
+      }
+      setTheme(initialTheme);
+      themeToggle.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        try { localStorage.setItem('ridhi-profile-theme', next); } catch { /* The toggle still works for this visit. */ }
+      });
+
+      const email = 'ridhi.trehan@example.com'; // Replace this placeholder with your email address.
+      const copyButton = document.getElementById('copyEmail');
+      const copyLabel = document.getElementById('copyLabel');
+      copyButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch {
+          const input = document.createElement('textarea');
+          input.value = email;
+          input.setAttribute('readonly', '');
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch { copied = false; }
+          input.remove();
+          if (!copied) {
+            copyLabel.textContent = 'Copy unavailable — select email above';
+            window.setTimeout(() => { copyLabel.textContent = 'Copy email address'; }, 3000);
+            return;
+          }
+        }
+        copyLabel.textContent = 'Email copied!';
+        window.setTimeout(() => { copyLabel.textContent = 'Copy email address'; }, 2000);
+      });
+    })();
+  </script>
+</body>
+</html>
+
